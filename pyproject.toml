@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskutor"
+version = "0.1.0"
+description = "A local, extensible automation platform for managing personal computer tasks"
+authors = [{ name = "Elián Martínez", email = "gelianmtz@proton.me" }]
+maintainers = [{ name = "Elián Martínez", email = "gelianmtz@proton.me" }]
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+
+[project.scripts]
+taskutor = "cli.main:main"
+
+[dependency-groups]
+dev = ["mypy>=2.3.1", "pytest>=9.1.1", "ruff>=0.16.5"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.mypy]
+strict = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+target-version = "py314"
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "single"
